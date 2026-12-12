@@ -21,7 +21,7 @@ Apply across all projects. Project-specific conventions live in each project's `
 
 - Design library code as a public API that other people will use: a thin binary over a library, and a deliberately small public surface that exposes only what users need to care about.
 - Give each type only the operations that fit what it semantically is. Behaviour that serves a particular use of it belongs in the layer that owns that use, built on those operations.
-- Check invariants at the API boundary.
+- Where misuse is plausible and a type can rule it out without making correct use harder, make the invalid state impossible to write (a type that names its unit, private fields behind a checking constructor, a typestate) rather than checking or documenting it. Check what types can't express once, at the API boundary.
 - Write excellent documentation for public API: what it is for, how to use it, its invariants and failure modes, with examples. Keep its style consistent.
 - Document the contract users can rely on, not how the current implementation meets it (threads, caches, internal stages), unless users must account for it; then state the observable effect.
 - Explain each concept once, on the item it belongs to, and link to it from elsewhere.
