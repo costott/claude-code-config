@@ -11,9 +11,9 @@ Every model request restarts the cache's lifetime: one hour for the main session
 
 Applies only while work you started is running. Never keep warm to wait for me.
 
-1. Keep exactly one timer pending. Get the time 55 minutes ahead with `date -d '+55 minutes' '+%M %H %d %m *'`, then `CronCreate` with that expression, `recurring: false` and the prompt `keepwarm`.
-2. When it fires and the work is still running, arm the next one and reply in one line. Do nothing else: no status checks, file reads, notifications or roadmap.
-3. Once nothing you started is still running, `CronDelete` any pending timer.
+1. Keep exactly one timer pending: run `sleep 3300` in the background, with a timeout of 3600000 ms.
+2. When it ends and the work is still running, start the next one and reply in one line. Do nothing else: no status checks, file reads, notifications or roadmap.
+3. Once nothing you started is still running, stop any pending timer with `TaskStop`.
 
 A timer can't fire during a foreground call, so run anything that could take an hour in the background.
 
