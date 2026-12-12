@@ -16,6 +16,10 @@ Request: $ARGUMENTS
 
 Follow `~/.claude/rules/coding-principles.md`, `~/.claude/rules/git-workflow.md` and (for Rust) `~/.claude/rules/coding-principles-rust.md` throughout. All modifications happen inside the change's worktree. Never edit the primary checkout.
 
+## Waiting
+
+Before any wait (on me, a reviewer, a long command or CI), follow the `keepwarm` skill. When briefing a subagent that may run something longer than four minutes, tell it to follow the Subagent section of `~/.claude/skills/keepwarm/SKILL.md`.
+
 ## 1. Identify the change
 
 1. Run `git worktree list` from the repository, and list `~/.claude/work/<repo>/` (reading the `state.md` of any directory without a matching worktree), where `<repo>` is the repository name from the `origin` remote (the primary checkout's directory name for ordinary projects).

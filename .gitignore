@@ -10,3 +10,4 @@
 /skills/*
 !/skills/orchestrate/
 !/skills/review/
+!/skills/keepwarm/
