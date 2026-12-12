@@ -1,6 +1,6 @@
 ---
 name: keepwarm
-description: Keep the prompt cache from expiring while waiting on something. Use when a session or subagent is about to wait on background work, a long command or the user.
+description: Keep the prompt cache from expiring while waiting on work you started. Use when a session or subagent is about to wait on an agent, a long command or CI. Not for waiting on the user.
 ---
 
 # Keepwarm
@@ -9,12 +9,11 @@ Every model request restarts the cache's lifetime: one hour for the main session
 
 ## Main session
 
-Applies when waiting on me (a question, plan approval, a stop condition) or on background work. Not after a final report.
+Applies only while work you started is running. Never keep warm to wait for me.
 
-1. Keep exactly one timer pending. Get the time 55 minutes ahead with `date -d '+55 minutes' '+%M %H %d %m *'`, then `CronCreate` with that expression, `recurring: false` and the prompt `keepwarm <n>/10`, starting at 1. (Ten is provisional: about nine hours.)
-2. When it fires and the wait continues, arm the next one and reply in one line. Do nothing else: no status checks, file reads, notifications or roadmap.
-3. Don't arm an eleventh; let the cache expire.
-4. When the wait ends, `CronDelete` any pending timer.
+1. Keep exactly one timer pending. Get the time 55 minutes ahead with `date -d '+55 minutes' '+%M %H %d %m *'`, then `CronCreate` with that expression, `recurring: false` and the prompt `keepwarm`.
+2. When it fires and the work is still running, arm the next one and reply in one line. Do nothing else: no status checks, file reads, notifications or roadmap.
+3. Once nothing you started is still running, `CronDelete` any pending timer.
 
 A timer can't fire during a foreground call, so run anything that could take an hour in the background.
 

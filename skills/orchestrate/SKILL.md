@@ -18,7 +18,7 @@ Follow `~/.claude/rules/coding-principles.md`, `~/.claude/rules/git-workflow.md`
 
 ## Waiting
 
-Before any wait (on me, a reviewer, a long command or CI), follow the `keepwarm` skill. When briefing a subagent that may run something longer than four minutes, tell it to follow the Subagent section of `~/.claude/skills/keepwarm/SKILL.md`.
+Before waiting on work you started (a reviewer, a long command or CI), follow the `keepwarm` skill, never to wait for me. When briefing a subagent that may run something longer than four minutes, tell it to follow the Subagent section of `~/.claude/skills/keepwarm/SKILL.md`.
 
 ## 1. Identify the change
 
