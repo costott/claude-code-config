@@ -5,7 +5,7 @@ Apply across all projects. Project-specific conventions live in each project's `
 ## Comments
 
 - Default to no comments. Don't explain what code does, restate names or describe obvious mechanics.
-- Comment only what the code cannot express: an important invariant, subtle algorithmic reasoning, a non-obvious constraint.
+- Comment only what the code cannot express: an important invariant, subtle algorithmic reasoning, a non-obvious constraint. State it once, where it applies, not again in a neighbouring comment.
 - Prefer clearer code over an explanatory comment.
 - Documentation comments on public API are not covered by this rule; see API design.
 
@@ -23,7 +23,7 @@ Apply across all projects. Project-specific conventions live in each project's `
 - Give each type only the operations that fit what it semantically is. Behaviour that serves a particular use of it belongs in the layer that owns that use, built on those operations.
 - Where misuse is plausible and a type can rule it out without making correct use harder, make the invalid state impossible to write (a type that names its unit, private fields behind a checking constructor, a typestate) rather than checking or documenting it. Check what types can't express once, at the API boundary.
 - Write excellent documentation for public API: what it is for, how to use it, its invariants and failure modes, with examples. Keep its style consistent.
-- Document the contract users can rely on, not how the current implementation meets it (threads, caches, internal stages), unless users must account for it; then state the observable effect.
+- Document what an item is and does and the contract users can rely on. Leave out how the current implementation meets it (threads, caches, internal stages), unless users must account for it; then state the observable effect. Leave out the case for the design: why it is shaped this way or what misuse it rules out. That reasoning belongs in the knowledge base.
 - Explain each concept once, on the item it belongs to, and link to it from elsewhere.
 - Give sibling items (per-axis variants, scalar and SIMD pairs) parallel docs, each with its own example.
 
