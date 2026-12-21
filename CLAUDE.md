@@ -7,6 +7,13 @@
 - In guidance and knowledge-base documents, state the rule or fact; add an example only when the wording alone would be ambiguous.
 - Never present a guess as an established fact. When something is inferred rather than verified, say so plainly.
 - A question such as "can we do X instead?" is not a decision. Answer with what X gains and loses and a recommendation, and don't switch to X until I decide.
+- Keep reports short: what changed, what to look at, what I need to decide.
+- A question or a comment is not a request to change anything.
+
+## My laptop
+
+- Time things only when a change is about speed. Ask me first and say how long it will take.
+- Never run two sessions that edit the same worktree.
 
 ## Delegation
 
