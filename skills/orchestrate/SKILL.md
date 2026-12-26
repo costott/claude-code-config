@@ -22,10 +22,10 @@ Before waiting on work you started (a reviewer, a long command or CI), follow th
 
 ## 1. Identify the change
 
-1. Run `git worktree list` from the repository, and list `~/.claude/work/<repo>/` (reading the `state.md` of any directory without a matching worktree), where `<repo>` is the repository name from the `origin` remote (the primary checkout's directory name for ordinary projects).
+1. Run `git worktree list` from the repository, and search the head lines of every `~/.claude/my-jobs/*/state.md` for `Repo: <repo>` (reading the `state.md` of any such job without a matching worktree), where `<repo>` is the repository name from the `origin` remote (the primary checkout's directory name for ordinary projects).
 2. Decide whether the request continues an existing change or starts a new, independent one.
    - **Continuing** (always the case for a request naming a change's slug, as the roadmap prints it): read its `state.md`, `decisions.md` and any `plan.md` before anything else. Read its code by path; enter its worktree only as step 5 sets out.
-   - **Seeded:** a state directory with `Status: seeded` and a `findings.md` (see Seeding findings) is a new change whose investigation is already started. Treat `findings.md` as input to scoping, not as settled scope, then go to step 2 using the seeded slug (its state directory already exists).
+   - **Seeded:** a job with status `seeded` and a `findings.md` (see Seeding findings) is a new change whose investigation is already started. Treat `findings.md` as input to scoping, not as settled scope, then go to step 2 using its `Name:` as the slug (its job folder already exists).
    - **New:** go to step 2.
    - **Ambiguous** (for example, it could belong to an existing change or be separate): ask.
 3. If the session is already inside a worktree belonging to a different change, don't use it.
@@ -35,11 +35,11 @@ Before waiting on work you started (a reviewer, a long command or CI), follow th
 
 1. Check the primary checkout is clean and on the default branch. If it isn't, stop and report; don't stash or discard anything.
 2. Run `git fetch`. If the default branch is behind its upstream, run `git pull --ff-only` in the primary checkout.
-3. Choose a descriptive kebab-case slug and create `~/.claude/work/<repo>/<slug>/state.md` and `decisions.md` (format below). A seeded change already has them: create only a missing `decisions.md`. Scoping and design read the primary checkout; the worktree is created in step 5.
+3. Choose a descriptive kebab-case slug and create the change's job folder with `state.md` and `decisions.md` (see State files). A seeded change, or a job that already exists, keeps its folder: create only what is missing. Scoping and design read the primary checkout; the worktree is created in step 5.
 
 ## 3. Understand and scope
 
-1. Name the session (new, seeded and continued changes alike): write `<REPO> | <change>` to `~/.claude/work/<repo>/<slug>/title`, with `REPO` in capitals and `change` a short phrase. When an earlier session already wrote the file, this session succeeds it: keep the phrase and append the next number (` 2` after an unnumbered title, then ` 3`, and so on). The `hooks/session-title.js` UserPromptSubmit hook applies it as the session title on my next prompt, only while the session has no custom title, so a later `/rename` is never overwritten. Tell me once that it applies then, and that `/rename` does it immediately if I want it now.
+1. Name the session (new, seeded and continued changes alike): write `<REPO> | <change>` to `title` in the job folder and on the `Session:` line of `state.md`, with `REPO` in capitals and `change` a short phrase. When an earlier session already wrote the file, this session succeeds it: keep the phrase and append the next number (` 2` after an unnumbered title, then ` 3`, and so on). The `hooks/session-title.js` UserPromptSubmit hook applies it as the session title on my next prompt, only while the session has no custom title, so a later `/rename` is never overwritten. Tell me once that it applies then, and that `/rename` does it immediately if I want it now.
 2. Read the project `CLAUDE.md`, then the knowledge-base documents its index marks as relevant to the area being changed. Don't load the whole knowledge base.
 3. Inspect the relevant code before making assumptions. Find existing functionality and patterns the change could reuse or extend.
 4. Establish the intended outcome and the scope.
@@ -54,7 +54,7 @@ Before waiting on work you started (a reviewer, a long command or CI), follow th
 1. Settle a clear enough design before writing code: the simplest mechanism, existing abstractions, and consistency with the surrounding code.
 2. Check the design for unnecessary complexity, duplication of existing functionality, and its effect on the public API surface.
 3. Treat my suggestions (names, mechanisms, approaches) as proposals: evaluate them against the alternatives, the code and the knowledge base, and recommend something else if it's better.
-4. Write the design as a short implementation plan to `plan.md` in the state directory, present it, and wait for my explicit approval before implementing. Revisions update `plan.md`. Agreeing to the scope or answering design questions is not approval of the design. Record the approval in `decisions.md`, referring to `plan.md`.
+4. Write the design as a short implementation plan to `plan.md` in the job folder, present it, and wait for my explicit approval before implementing. Revisions update `plan.md`. Agreeing to the scope or answering design questions is not approval of the design. Record the approval in `decisions.md`, referring to `plan.md`.
 5. Record each significant decision in `decisions.md`, with its reason and whether I approved it or it was a routine choice.
 
 ## 5. Implement
@@ -148,8 +148,8 @@ When handing back to me, never mark the session as needing input: I may continue
 When the session discovers a separate problem outside the current change's scope (another bug, a needed refactor), don't fix it inline and don't lose it.
 
 1. Propose seeding it to me: the slug, type and a one-line summary. Do nothing without my approval.
-2. On approval, create `~/.claude/work/<repo>/<slug>/` containing:
-   - `state.md` with `Status: seeded`, a one-line goal, no worktree, and `Next: scope with the user`;
+2. On approval, create a new job folder (see State files) containing:
+   - `state.md` with status `seeded`, a one-line goal, no worktree, and scoping with me as what is next;
    - `findings.md`: what was observed, the evidence (file paths, commands, output), what is known versus unverified, and how it relates to the current change.
    If the project tracks bugs or work in an issue tracker, also open an issue in its style and link it from both files.
 3. Don't create a worktree or branch. A later `/orchestrate` run picks the seed up (step 1) and creates them.
@@ -157,23 +157,13 @@ When the session discovers a separate problem outside the current change's scope
 
 ## State files
 
-Keep them short. They exist so a fresh session can resume cheaply, not as a log.
+A change's state is a job folder. Its location, `state.md` and `decisions.md` follow "The job folder" in `~/.claude/skills/own/SKILL.md`: read that section before creating or first writing them. Create a new folder with `~/.claude/skills/own/scripts/new-job.sh`. Keep the files short. They exist so a fresh session can resume cheaply, not as a log.
 
-`state.md` is overwritten as work progresses:
+For a change:
 
-```
-# <slug>: <one-line goal>
-Branch: <type>/<slug>  Worktree: <path>  Status: seeded | scoping | designing | implementing | in review | committed | PR #n
-## Scope
-## Done
-## Next
-## Open questions
-```
-
-`plan.md` holds the current implementation plan (step 4), overwritten when it's revised.
-
-`decisions.md` is appended to, with one entry per significant decision:
-
-```
-- <decision>: <reason>. (approved by user | routine)
-```
+- `Name:` is the slug, and `Changes:` holds the PR link.
+- `## Status` starts with `seeded`, `scoping`, `designing`, `implementing`, `in review`, `committed` or `PR #n`, followed by what is next.
+- `## Scope` is an extra section holding the agreed scope.
+- `## Where things are` includes the branch, worktree and base commit.
+- Every significant decision gets an entry in `decisions.md`, routine ones and disputed findings included, ending `(approved by user)` or `(routine)`.
+- `plan.md` holds the current implementation plan (step 4), overwritten when it's revised.

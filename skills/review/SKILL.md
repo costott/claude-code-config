@@ -23,7 +23,7 @@ The reviewer sees none of this conversation, so the brief must be self-contained
 - **Worktree:** absolute path, branch, and base commit.
 - **Requirements:** the original request and agreed scope.
   - From `/orchestrate`, use what it passed you.
-  - Standalone, take them from the conversation, `~/.claude/work/<repo>/<worktree>/state.md`, the commit message, or the PR description.
+  - Standalone, take them from the conversation, the `state.md` of the change's job in `~/.claude/my-jobs/` (found by its `Repo:` and `Name:` lines), the commit message, or the PR description.
   - If you still can't establish the requirements well enough to judge correctness, ask me before reviewing.
 - **Design decisions:** from `decisions.md` or the conversation, including approved trade-offs, so they aren't reported as defects.
 - **Validation already run:** commands and results, including known pre-existing failures.- **Applicable guidance:** the paths to read.

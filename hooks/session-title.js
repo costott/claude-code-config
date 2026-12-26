@@ -11,10 +11,12 @@ process.stdin.on('end', () => {
     const slug = cwd.replace(/\\/g, '/').match(/\/\.claude\/worktrees\/([^/]+)/)?.[1]
     if (!slug) return
 
-    const work = path.join(os.homedir(), '.claude', 'work')
-    for (const repo of fs.readdirSync(work)) {
-      const file = path.join(work, repo, slug, 'title')
-      if (!fs.existsSync(file)) continue
+    const jobs = path.join(os.homedir(), '.claude', 'my-jobs')
+    for (const job of fs.readdirSync(jobs)) {
+      const state = path.join(jobs, job, 'state.md')
+      const file = path.join(jobs, job, 'title')
+      if (!fs.existsSync(state) || !fs.existsSync(file)) continue
+      if (!fs.readFileSync(state, 'utf8').split('\n').some(line => line.trim() === `Name: ${slug}`)) continue
       const title = fs.readFileSync(file, 'utf8').trim()
       if (title) {
         process.stdout.write(JSON.stringify({

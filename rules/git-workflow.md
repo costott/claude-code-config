@@ -35,4 +35,4 @@
 5. **Clean up (after merge).** Once the PR is confirmed merged, clean up without asking:
    1. Update the primary checkout with `git pull --ff-only`.
    2. Run `git worktree remove <path>` and delete the local branch.
-   3. Remove `~/.claude/work/<repo>/<worktree>/`. Never remove a worktree or branch holding unmerged work.
+   3. Remove the change's job folder (`~/.claude/my-jobs/JOB-<n>/`) once nothing in it is left open, sub-jobs included. Never remove a worktree or branch holding unmerged work.
