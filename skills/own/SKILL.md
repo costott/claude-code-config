@@ -54,6 +54,7 @@ A job left with only human review is finished: nothing waits on the user, and co
 ```markdown
 # JOB-<n> · <what the change means>
 Name: <short kebab-case name the user calls the job by>
+Project: <full path of the project's folder, as in C:\code\thing, when there is one>
 Repo: <repository name, when there is one>
 Session: <session name> (<$CLAUDE_CODE_SESSION_ID>)
 Changes: <PR URLs>
@@ -74,6 +75,8 @@ Changes: <PR URLs>
 ```
 
 It says where the job stands now. Write it whole at the end of each turn that moved the job, and edit single lines within a turn. No dated notes and no history.
+
+`Project:` is the project that the work belongs to, wherever the session runs, and never one of its worktrees. Write it when you frame the job, and change it when the work makes a project or moves to another: the job is listed there, and its next session starts there.
 
 ### `decisions.md`
 
